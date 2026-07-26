@@ -486,6 +486,18 @@ body.home {
 }
 .split:hover .brandmark img { transform: scale(calc(var(--fz, 1) * 1.04)); }
 
+/* Brand photos: smaller, always on the right, aligned with their text block */
+.brand-split {
+  grid-template-columns: minmax(0, 62%) minmax(0, 32%);
+  align-items: start;
+}
+.brand-split .split__media {
+  order: 2;
+  align-self: start;
+  margin-top: 6px;
+}
+.brand-split .split__text { order: 1; }
+
 .brand-name {
   font-family: var(--display);
   font-size: clamp(24px, 2.6vw, 38px);
@@ -992,6 +1004,23 @@ body.home {
     padding: 26px 6%;
   }
   .hero__headline h1 { text-shadow: none; }
+}
+
+/* Brand photos stay smaller and on the right even as the layout narrows */
+@media (max-width: 900px) {
+  .brand-split { grid-template-columns: minmax(0, 58%) minmax(0, 36%) !important; gap: 20px; }
+  .brand-split .split__media { order: 2 !important; margin-top: 4px; }
+  .brand-split .split__text { order: 1 !important; }
+}
+
+@media (max-width: 640px) {
+  .brand-split { grid-template-columns: 1fr !important; }
+  .brand-split .split__media {
+    order: 1 !important;
+    max-width: 220px;
+    margin: 0 0 4px auto;
+  }
+  .brand-split .split__text { order: 2 !important; }
 }
 
 @media (max-width: 560px) {
